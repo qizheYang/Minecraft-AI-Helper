@@ -1,0 +1,602 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\geometry{margin=1in}
+
+% Colors
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{minecraftgreen}{RGB}{85,255,85}
+
+% Code listing style
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single
+}
+\lstset{style=mystyle}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{AI Command Helper}
+\lhead{Minecraft Mod Guide}
+\rfoot{Page \thepage}
+
+\title{\textbf{AI Command Helper}\\
+\large A Minecraft Fabric Mod for Natural Language Command Generation\\[0.5em]
+\normalsize Version 1.0.0 | Minecraft 1.21.11}
+\author{Implementation \& Usage Guide}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+
+AI Command Helper is a client-side Minecraft Fabric mod that uses artificial intelligence to generate Minecraft commands from natural language descriptions. Simply describe what you want to do, and the AI will generate the appropriate commands.
+
+\subsection{Key Features}
+
+\begin{itemize}
+    \item \textbf{Natural Language Interface} -- Describe actions in plain English
+    \item \textbf{Multi-Provider Support} -- Works with OpenAI, Anthropic Claude, Google Gemini, and OpenRouter
+    \item \textbf{Smart Command Sequencing} -- Automatically handles multi-step commands (e.g., locate then teleport)
+    \item \textbf{Client-Side Only} -- Works on any server, including Minecraft Realms
+    \item \textbf{Scrollable Model Selection} -- Choose from available models with automatic filtering
+    \item \textbf{Coordinate Capture} -- Automatically extracts coordinates from /locate output
+\end{itemize}
+
+\subsection{How It Works}
+
+\begin{enumerate}
+    \item You press \textbf{G} to open the AI Command Helper
+    \item Type a natural language description (e.g., ``give me 64 diamonds'')
+    \item The AI generates the appropriate Minecraft commands
+    \item Review and execute commands with a single click
+    \item For multi-step commands, the mod automatically handles coordination
+\end{enumerate}
+
+%==============================================================================
+\section{System Requirements}
+%==============================================================================
+
+\subsection{Software Requirements}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Version} \\
+\midrule
+Java & 21 or higher \\
+Minecraft & Java Edition 1.21.11 \\
+Fabric Loader & 0.16.0 or higher \\
+Fabric API & 0.141.1+1.21.11 \\
+\bottomrule
+\end{tabular}
+\caption{Required software versions}
+\end{table}
+
+\subsection{API Key Requirements}
+
+You need an API key from at least one of these providers:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Provider} & \textbf{Cost} & \textbf{URL} \\
+\midrule
+OpenAI & \$0.01--0.03/request & \url{https://platform.openai.com/api-keys} \\
+Anthropic & \$0.01--0.05/request & \url{https://console.anthropic.com/} \\
+Google Gemini & Free tier available & \url{https://makersuite.google.com/app/apikey} \\
+OpenRouter & Varies by model & \url{https://openrouter.ai/keys} \\
+\bottomrule
+\end{tabular}
+\caption{AI provider options}
+\end{table}
+
+%==============================================================================
+\section{Installation Guide}
+%==============================================================================
+
+\subsection{Step 1: Install Java 21}
+
+The mod requires Java 21 or higher. Download from:
+\begin{itemize}
+    \item \url{https://adoptium.net/} (Recommended)
+    \item \url{https://www.oracle.com/java/technologies/downloads/}
+\end{itemize}
+
+Verify installation:
+\begin{lstlisting}[language=bash]
+java -version
+# Should show: openjdk version "21.x.x" or higher
+\end{lstlisting}
+
+\subsection{Step 2: Install Fabric Loader}
+
+\begin{enumerate}
+    \item Go to \url{https://fabricmc.net/use/installer}
+    \item Download the installer for your operating system
+    \item Run the installer
+    \item Select \textbf{Client}
+    \item Select Minecraft version: \textbf{1.21.11}
+    \item Click \textbf{Install}
+\end{enumerate}
+
+\subsection{Step 3: Locate Your Mods Folder}
+
+The mods folder location depends on your operating system:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{OS} & \textbf{Path} \\
+\midrule
+Windows & \texttt{\%appdata\%\textbackslash.minecraft\textbackslash mods\textbackslash} \\
+macOS & \texttt{\textasciitilde/Library/Application Support/minecraft/mods/} \\
+Linux & \texttt{\textasciitilde/.minecraft/mods/} \\
+\bottomrule
+\end{tabular}
+\caption{Mods folder locations}
+\end{table}
+
+\textbf{Quick Access:}
+\begin{itemize}
+    \item \textbf{Windows}: Press \texttt{Win+R}, type \texttt{\%appdata\%\textbackslash.minecraft\textbackslash mods}, press Enter
+    \item \textbf{macOS}: In Finder, press \texttt{Cmd+Shift+G}, paste the path
+\end{itemize}
+
+\subsection{Step 4: Install the Mods}
+
+Copy these files to your mods folder:
+
+\begin{enumerate}
+    \item \texttt{ai-command-helper-1.0.0.jar} (this mod)
+    \item \texttt{fabric-api-0.141.1+1.21.11.jar} (download from \url{https://modrinth.com/mod/fabric-api})
+\end{enumerate}
+
+\subsection{Step 5: Launch Minecraft}
+
+\begin{enumerate}
+    \item Open Minecraft Launcher
+    \item Click the profile dropdown (near the Play button)
+    \item Select \textbf{fabric-loader-1.21.11}
+    \item Click \textbf{Play}
+\end{enumerate}
+
+%==============================================================================
+\section{Getting API Keys}
+%==============================================================================
+
+\subsection{OpenAI (Recommended)}
+
+OpenAI's GPT-4o-mini offers excellent performance at low cost.
+
+\begin{enumerate}
+    \item Go to \url{https://platform.openai.com/signup}
+    \item Create an account or sign in
+    \item Navigate to \url{https://platform.openai.com/api-keys}
+    \item Click \textbf{Create new secret key}
+    \item Copy the key (starts with \texttt{sk-})
+    \item \textbf{Important}: Add a payment method at \url{https://platform.openai.com/account/billing}
+\end{enumerate}
+
+\subsection{Anthropic (Claude)}
+
+Claude models excel at following complex instructions.
+
+\begin{enumerate}
+    \item Go to \url{https://console.anthropic.com/}
+    \item Create an account
+    \item Navigate to the API Keys section
+    \item Create a new key
+    \item Copy the key (starts with \texttt{sk-ant-})
+\end{enumerate}
+
+\subsection{Google (Gemini)}
+
+Google Gemini offers a free tier for experimentation.
+
+\begin{enumerate}
+    \item Go to \url{https://makersuite.google.com/app/apikey}
+    \item Sign in with your Google account
+    \item Click \textbf{Create API Key}
+    \item Copy the key
+\end{enumerate}
+
+\subsection{OpenRouter (Multiple Models)}
+
+OpenRouter provides access to many models from different providers.
+
+\begin{enumerate}
+    \item Go to \url{https://openrouter.ai/}
+    \item Create an account
+    \item Navigate to \url{https://openrouter.ai/keys}
+    \item Create a new key
+    \item Copy the key (starts with \texttt{sk-or-})
+\end{enumerate}
+
+%==============================================================================
+\section{First-Time Setup}
+%==============================================================================
+
+When you first join a world after installing the mod, the Setup Screen will appear automatically.
+
+\subsection{Configuration Steps}
+
+\begin{enumerate}
+    \item \textbf{Select your AI provider} -- Click the provider tab at the top (OpenAI, Anthropic, Google, or OpenRouter)
+    \item \textbf{Enter your API key} -- Paste your API key in the text field
+    \item \textbf{Fetch models} -- Click the \textbf{Fetch Models} button
+    \item \textbf{Select a model} -- Click on a model from the scrollable list
+    \item \textbf{Save} -- Click \textbf{Save \& Continue}
+\end{enumerate}
+
+\subsection{Recommended Models}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llll}
+\toprule
+\textbf{Provider} & \textbf{Model} & \textbf{Speed} & \textbf{Quality} \\
+\midrule
+OpenAI & gpt-4o-mini & Fast & Good \\
+OpenAI & gpt-4o & Medium & Excellent \\
+Anthropic & claude-3-haiku & Fast & Good \\
+Anthropic & claude-3-5-sonnet & Medium & Excellent \\
+Google & gemini-pro & Fast & Good \\
+\bottomrule
+\end{tabular}
+\caption{Recommended models by provider}
+\end{table}
+
+%==============================================================================
+\section{Usage Guide}
+%==============================================================================
+
+\subsection{Keyboard Controls}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Key} & \textbf{Action} \\
+\midrule
+G & Open AI Command Helper \\
+H & Open Settings \\
+Enter & Send prompt / Execute selected command \\
+$\uparrow$ / $\downarrow$ & Navigate commands \\
+Mouse Scroll & Scroll through command list \\
+Esc & Close screen \\
+\bottomrule
+\end{tabular}
+\caption{Keyboard controls}
+\end{table}
+
+\subsection{Example Prompts}
+
+\subsubsection{Giving Items}
+\begin{itemize}
+    \item ``Give me 64 diamonds''
+    \item ``Give me full netherite armor''
+    \item ``Give me a stack of golden apples''
+    \item ``Give me a diamond sword with sharpness 5''
+\end{itemize}
+
+\subsubsection{Teleportation}
+\begin{itemize}
+    \item ``Teleport me up 100 blocks''
+    \item ``Tp me to coordinates 0 64 0''
+    \item ``Teleport me to the nearest stronghold''
+    \item ``Take me to the nearest village''
+\end{itemize}
+
+\subsubsection{Building}
+\begin{itemize}
+    \item ``Build a 10x10 glass floor under me''
+    \item ``Create a small stone house''
+    \item ``Make a 5 block tall cobblestone wall in front of me''
+    \item ``Build a wooden platform 20 blocks wide''
+\end{itemize}
+
+\subsubsection{World Control}
+\begin{itemize}
+    \item ``Make it night time''
+    \item ``Start a thunderstorm''
+    \item ``Set my gamemode to creative''
+    \item ``Clear the weather''
+\end{itemize}
+
+\subsubsection{Spawning}
+\begin{itemize}
+    \item ``Spawn 10 pigs around me''
+    \item ``Summon a charged creeper''
+    \item ``Spawn a zombie with full diamond armor''
+\end{itemize}
+
+\subsection{Understanding Output Colors}
+
+\begin{itemize}
+    \item \textcolor{green}{\textbf{Green}} -- Commands ready to execute
+    \item \textcolor{yellow}{\textbf{Yellow}} -- Instructions/comments from AI
+    \item \textcolor{orange}{\textbf{Orange}} -- Commands with placeholders (need coordinates)
+\end{itemize}
+
+\subsection{Executing Commands}
+
+\begin{enumerate}
+    \item \textbf{Execute Selected} -- Runs only the highlighted command
+    \item \textbf{Execute All} -- Runs all commands sequentially with automatic coordinate capture
+\end{enumerate}
+
+%==============================================================================
+\section{Advanced Features}
+%==============================================================================
+
+\subsection{Sequential Command Execution}
+
+When you ask for something like ``tp me to nearest stronghold'', the mod performs these steps automatically:
+
+\begin{enumerate}
+    \item Generates \texttt{/locate structure stronghold}
+    \item Generates \texttt{/tp @s <X> <Y> <Z>} with placeholders
+    \item Executes \texttt{/locate} first
+    \item Captures coordinates from chat output using pattern matching
+    \item Substitutes coordinates into the \texttt{/tp} command
+    \item Executes the completed \texttt{/tp} command
+\end{enumerate}
+
+This is handled by the \texttt{CommandExecutor} class using a Mixin to capture chat messages.
+
+\subsection{Smart Context}
+
+The mod automatically sends context to the AI:
+\begin{itemize}
+    \item Your current position (X, Y, Z)
+    \item Your facing direction (north, south, east, west)
+    \item Your current dimension (overworld, nether, end)
+\end{itemize}
+
+This allows the AI to generate position-relative commands using \texttt{\textasciitilde} coordinates.
+
+\subsection{Multi-Step Building}
+
+For complex structures, the AI generates multiple commands:
+
+\begin{lstlisting}
+# Build a small house
+/fill ~0 ~0 ~0 ~5 ~0 ~5 minecraft:oak_planks
+/fill ~0 ~1 ~0 ~5 ~4 ~5 minecraft:oak_planks hollow
+/fill ~2 ~1 ~0 ~3 ~2 ~0 minecraft:air
+\end{lstlisting}
+
+%==============================================================================
+\section{Troubleshooting}
+%==============================================================================
+
+\subsection{Common Errors}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lp{8cm}}
+\toprule
+\textbf{Error} & \textbf{Solution} \\
+\midrule
+No API key configured & Press H to open settings and enter your API key \\
+API error: 401 & Invalid API key -- verify it's correct with no extra spaces \\
+API error: 429 & Rate limit exceeded -- wait and try again \\
+API error: 402 & No credits -- add payment method to your API account \\
+Commands not executing & Ensure you have operator permissions (cheats enabled) \\
+\bottomrule
+\end{tabular}
+\caption{Common errors and solutions}
+\end{table}
+
+\subsection{Mod Not Loading}
+
+\begin{enumerate}
+    \item Verify you have Fabric Loader installed (not Forge)
+    \item Check Minecraft version is exactly 1.21.11
+    \item Ensure Fabric API is in the mods folder
+    \item Check for error messages in the launcher log
+\end{enumerate}
+
+\subsection{Game Crashes}
+
+\begin{enumerate}
+    \item Remove other mods to test compatibility
+    \item Check crash reports in \texttt{.minecraft/crash-reports/}
+    \item Verify Java 21+ is installed
+    \item Ensure all mod files are not corrupted
+\end{enumerate}
+
+%==============================================================================
+\section{For Developers}
+%==============================================================================
+
+\subsection{Building from Source}
+
+\begin{lstlisting}[language=bash]
+# Clone the repository
+git clone <repository-url>
+cd minecraft_ai
+
+# Build the mod
+./gradlew build
+
+# Find the output
+ls build/libs/
+# Output: ai-command-helper-1.0.0.jar
+\end{lstlisting}
+
+\subsection{Project Structure}
+
+\begin{lstlisting}
+minecraft_ai/
++-- src/main/java/com/aicommandhelper/
+|   +-- AICommandHelperClient.java  # Main entry point
+|   +-- ConfigManager.java          # Config & providers
+|   +-- OpenAIClient.java           # AI API client
+|   +-- AIPromptScreen.java         # Main UI
+|   +-- SetupScreen.java            # Settings UI
+|   +-- CommandExecutor.java        # Sequential execution
+|   +-- mixin/
+|       +-- ChatMessageMixin.java   # Chat capture
++-- src/main/resources/
+|   +-- fabric.mod.json             # Mod metadata
+|   +-- aicommandhelper.mixins.json # Mixin config
+|   +-- assets/aicommandhelper/
+|       +-- lang/en_us.json         # Translations
++-- build.gradle                    # Build config
++-- gradle.properties               # Version config
+\end{lstlisting}
+
+\subsection{Key Classes}
+
+\subsubsection{ConfigManager.java}
+
+Handles configuration storage and multi-provider support:
+
+\begin{lstlisting}[language=java]
+public enum Provider {
+    OPENAI("OpenAI", "https://api.openai.com/v1"),
+    ANTHROPIC("Anthropic (Claude)", "https://api.anthropic.com/v1"),
+    GOOGLE("Google (Gemini)",
+           "https://generativelanguage.googleapis.com/v1beta"),
+    OPENROUTER("OpenRouter", "https://openrouter.ai/api/v1");
+
+    public final String displayName;
+    public final String baseUrl;
+}
+\end{lstlisting}
+
+\subsubsection{OpenAIClient.java}
+
+Multi-provider AI client with provider-specific API calls:
+
+\begin{lstlisting}[language=java]
+public CompletableFuture<List<String>> generateCommands(
+        String prompt, String context) {
+    return switch (configManager.getProvider()) {
+        case OPENAI -> callOpenAI(prompt, context);
+        case ANTHROPIC -> callAnthropic(prompt, context);
+        case GOOGLE -> callGoogle(prompt, context);
+        case OPENROUTER -> callOpenRouter(prompt, context);
+    };
+}
+\end{lstlisting}
+
+\subsubsection{CommandExecutor.java}
+
+Handles sequential command execution with coordinate capture:
+
+\begin{lstlisting}[language=java]
+private static final Pattern LOCATE_PATTERN = Pattern.compile(
+    "\\[(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+)\\]"
+);
+
+public void onChatMessage(String message) {
+    Matcher matcher = LOCATE_PATTERN.matcher(message);
+    if (matcher.find()) {
+        lastLocateX = matcher.group(1);
+        lastLocateY = matcher.group(2);
+        lastLocateZ = matcher.group(3);
+    }
+}
+\end{lstlisting}
+
+\subsection{Adding a New AI Provider}
+
+To add a new AI provider:
+
+\begin{enumerate}
+    \item Add the provider to the \texttt{Provider} enum in \texttt{ConfigManager.java}
+    \item Add an API key field in the \texttt{Config} class
+    \item Implement the API call method in \texttt{OpenAIClient.java}
+    \item Add model fetching for the new provider
+    \item Update the UI in \texttt{SetupScreen.java}
+\end{enumerate}
+
+\subsection{Configuration File}
+
+Location: \texttt{.minecraft/config/aicommandhelper.json}
+
+\begin{lstlisting}
+{
+  "provider": "OPENAI",
+  "openaiApiKey": "sk-...",
+  "anthropicApiKey": "",
+  "googleApiKey": "",
+  "openrouterApiKey": "",
+  "model": "gpt-4o-mini",
+  "autoExecute": false,
+  "maxCommandsPerRequest": 10
+}
+\end{lstlisting}
+
+%==============================================================================
+\section{License}
+%==============================================================================
+
+This project is released under the MIT License.
+
+\begin{verbatim}
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+\end{verbatim}
+
+%==============================================================================
+\section{Credits}
+%==============================================================================
+
+\begin{itemize}
+    \item Built with \href{https://fabricmc.net/}{Fabric}
+    \item AI powered by OpenAI, Anthropic, Google, and OpenRouter
+    \item Uses Gson for JSON processing
+\end{itemize}
+
+\end{document}

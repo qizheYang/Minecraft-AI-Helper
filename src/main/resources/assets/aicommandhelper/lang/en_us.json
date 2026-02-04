@@ -1,0 +1,14 @@
+{
+    "key.aicommandhelper.open_prompt": "Open AI Command Helper",
+    "key.aicommandhelper.open_settings": "Open AI Helper Settings",
+    "key.aicommandhelper.category": "AI Command Helper",
+    "aicommandhelper.chat.prefix": "[AI Helper]",
+    "aicommandhelper.chat.thinking": "Thinking...",
+    "aicommandhelper.chat.error": "Error: %s",
+    "aicommandhelper.chat.no_api_key": "No API key configured! Add your OpenAI API key to config/aicommandhelper.json",
+    "aicommandhelper.chat.executing": "Executing: %s",
+    "aicommandhelper.screen.title": "AI Command Helper",
+    "aicommandhelper.screen.prompt": "Describe what you want to do:",
+    "aicommandhelper.screen.send": "Generate Commands",
+    "aicommandhelper.screen.cancel": "Cancel"
+}

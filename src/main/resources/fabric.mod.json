@@ -1,0 +1,28 @@
+{
+    "schemaVersion": 1,
+    "id": "aicommandhelper",
+    "version": "${version}",
+    "name": "AI Command Helper",
+    "description": "Use AI to help generate and execute Minecraft commands from natural language",
+    "authors": [
+        "Charles Yang"
+    ],
+    "contact": {},
+    "license": "MIT",
+    "icon": "assets/aicommandhelper/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "com.aicommandhelper.AICommandHelperClient"
+        ]
+    },
+    "mixins": [
+        "aicommandhelper.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.16.0",
+        "minecraft": "~1.21.11",
+        "java": ">=21",
+        "fabric-api": "*"
+    }
+}
